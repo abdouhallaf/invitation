@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>دعوة زفاف</title>
+
+<style>
+
+body{
+
+    margin:0;
+    padding:0;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    font-family:Arial;
+    direction:rtl;
+
+}
+
+
+/* الظرف */
+
+#envelope{
+
+    width:320px;
+    height:220px;
+
+    background:#0d1b2a;
+
+    color:white;
+
+    border-radius:15px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:1s;
+
+    font-size:28px;
+
+    box-shadow:0 0 25px rgba(0,0,0,.4);
+
+}
+
+
+/* دوران الظرف */
+
+.open{
+
+    transform:rotateX(180deg);
+
+}
+
+
+/* البطاقة */
+
+#card{
+
+    display:none;
+
+    width:95vw;
+
+    max-width:900px;
+
+    animation:show 1s;
+
+}
+
+
+/* صورة البطاقة */
+
+#card img{
+
+    width:100%;
+
+    height:auto;
+
+    border-radius:20px;
+
+    box-shadow:0 0 30px rgba(0,0,0,.5);
+
+}
+
+
+/* حركة ظهور البطاقة */
+
+@keyframes show{
+
+from{
+
+opacity:0;
+transform:translateY(80px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div id="envelope" onclick="openCard()">
+
+<div style="font-size:70px;">✉️</div>
+
+<div>اضغط لفتح الدعوة</div>
+
+</div>
+
+
+
+<div id="card">
+
+<img src="carte.png" alt="بطاقة الدعوة">
+
+</div>
+
+
+
+<script>
+
+function openCard(){
+
+let envelope=document.getElementById("envelope");
+
+envelope.classList.add("open");
+
+setTimeout(function(){
+
+envelope.style.display="none";
+
+document.getElementById("card").style.display="block";
+
+},800);
+
+}
+
+</script>
+
+
+</body>
+
+</html>
